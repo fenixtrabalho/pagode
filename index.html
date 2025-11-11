@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>História do Pagode</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(to bottom, #f8e1b0, #ffffff);
+            color: #333;
+            line-height: 1.6;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        body.dark-mode {
+            background: linear-gradient(to bottom, #333, #111);
+            color: #ddd;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: #d32f2f;
+            padding: 15px;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+            transition: background 0.3s;
+        }
+
+        body.dark-mode .navbar {
+            background: #222;
+        }
+
+        .navbar ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+        }
+
+        .navbar ul li {
+            margin: 0 20px;
+        }
+
+        .navbar ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+
+        body.dark-mode .navbar ul li a {
+            color: #ddd;
+        }
+
+        .navbar ul li a:hover {
+            color: #ffeb3b;
+        }
+
+        /* Theme Toggle Button */
+        .theme-toggle {
+            position: absolute;
+            right: 20px;
+            top: 15px;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.2em;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        body.dark-mode .theme-toggle {
+            color: #ddd;
+        }
+
+        /* Mobile Menu Toggle */
+        .menu-toggle {
+            display: none;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            padding: 80px 20px 40px;
+            background: url('https://i0.wp.com/sambacarioca.com.br/samba/wp-content/uploads/2015/11/pagode.jpeg') no-repeat center;
+            background-size: cover;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+            transition: color 0.3s;
+        }
+
+        body.dark-mode header {
+            color: #ddd;
+        }
+
+        header h1 {
+            font-size: 3em;
+        }
+
+        /* Sections */
+        section {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            transition: background 0.3s, color 0.3s;
+            display: none; /* Esconder todas as seções por padrão */
+        }
+
+        section.active {
+            display: block; /* Mostrar apenas a seção ativa */
+        }
+
+        body.dark-mode section {
+            background: #222;
+            color: #ddd;
+        }
+
+        section h2 {
+            color: #d32f2f;
+            margin-bottom: 20px;
+            transition: color 0.3s;
+        }
+
+        body.dark-mode section h2 {
+            color: #ff5252;
+        }
+
+        section p {
+            margin-bottom: 15px;
+        }
+
+        /* Carrossel */
+        .carousel {
+            position: relative;
+            max-width: 1000px;
+            margin: 20px auto;
+            overflow: hidden;
+            border-radius: 10px;
+        }
+
+        .carousel img {
+            width: 100%;
+            display: none;
+            transition: opacity 0.5s;
+        }
+
+        .carousel img.active {
+            display: block;
+        }
+
+        .carousel-button {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+            border: none;
+            padding: 10px;
+            cursor: pointer;
+            font-size: 1.5em;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        body.dark-mode .carousel-button {
+            background: rgba(255, 255, 255, 0.3);
+            color: #ddd;
+        }
+
+        .prev {
+            left: 10px;
+        }
+
+        .next {
+            right: 10px;
+        }
+
+        /* Botões Interativos */
+        .btn {
+            display: inline-block;
+            background: #ffeb3b;
+            color: #333;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.2s, background 0.3s, color 0.3s;
+        }
+
+        body.dark-mode .btn {
+            background: #444;
+            color: #ddd;
+        }
+
+        .btn:hover {
+            background: #d32f2f;
+            color: white;
+            transform: scale(1.05);
+        }
+
+        body.dark-mode .btn:hover {
+            background: #ff5252;
+            color: #ddd;
+        }
+
+        /* Quiz */
+        #quiz {
+            background: #fff3e0;
+            padding: 20px;
+            border-radius: 10px;
+            transition: background 0.3s;
+        }
+
+        body.dark-mode #quiz {
+            background: #333;
+        }
+
+        #quiz h3 {
+            color: #d32f2f;
+            transition: color 0.3s;
+        }
+
+        body.dark-mode #quiz h3 {
+            color: #ff5252;
+        }
+
+        #quiz button {
+            margin-top: 10px;
+        }
+
+        /* Footer */
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        body.dark-mode footer {
+            background: #111;
+            color: #ddd;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2em;
+            }
+
+            .navbar ul {
+                display: none;
+                flex-direction: column;
+                align-items: center;
+                background: #d32f2f;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+            }
+
+            .navbar ul.active {
+                display: flex;
+            }
+
+            .navbar ul li {
+                margin: 10px 0;
+            }
+
+            .menu-toggle {
+                display: block;
+                position: absolute;
+                left: 20px;
+                top: 15px;
+                background: none;
+                border: none;
+                color: white;
+                font-size: 1.5em;
+                cursor: pointer;
+            }
+
+            body.dark-mode .menu-toggle {
+                color: #ddd;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <button class="menu-toggle" id="menu-toggle">&#9776;</button>
+        <ul id="nav-menu">
+            <li><a data-section="introducao">Introdução</a></li>
+            <li><a data-section="historia">História</a></li>
+            <li><a data-section="artistas">Artistas</a></li>
+            <li><a data-section="instrumentos">Instrumentos</a></li>
+            <li><a data-section="quiz">Quiz</a></li>
+        </ul>
+        <button class="theme-toggle" id="theme-toggle">🌙</button>
+    </nav>
+
+    <!-- Header -->
+    <header id="header">
+        <h1 id="header-title">Bem-vindo ao Mundo do Pagode</h1>
+        <p id="header-text">Explore a essência do pagode, um gênero musical vibrante que nasceu do samba e conquistou o Brasil com sua energia e alegria!</p>
+    </header>
+
+    <!-- Introdução -->
+    <section id="introducao" class="active">
+        <h2>O que é o Pagode?</h2>
+        <p>O pagode é um gênero musical brasileiro que tem suas raízes no samba, surgindo nas rodas de samba dos subúrbios cariocas. Caracterizado por sua percussão marcante, melodias contagiantes e letras que falam do cotidiano, do amor e da alegria, o pagode é mais do que música: é uma celebração da cultura brasileira.</p>
+        <p>Navegue pelas seções para descobrir a história, os grandes artistas, os instrumentos que dão vida ao ritmo e teste seus conhecimentos com nosso quiz interativo!</p>
+    </section>
+
+    <!-- História do Pagode -->
+    <section id="historia">
+        <h2>História do Pagode</h2>
+        <p>O pagode é um gênero musical nascido do samba, com raízes no Rio de Janeiro entre o final da década de 1970 e início da década de 1980, a partir das rodas de samba nos "fundos de quintal". O termo "pagode" remonta ao século XIX, associado às festas nas senzalas e, posteriormente, a qualquer celebração com música, dança e alegria.</p>
+        <p>Com a abolição da escravatura, o pagode se consolidou como uma expressão cultural dos negros libertos, ligada ao sincretismo religioso (candomblé, umbanda) e à necessidade de construir identidade. A síncopa, característica rítmica da percussão africana, é a base técnica do gênero.</p>
+        <p>Nos anos 1970, o pagode ganhou força nos morros e subúrbios cariocas, em festas regadas a samba e bebida. Em 1978, o bloco Cacique de Ramos, no subúrbio do Rio, tornou-se um marco ao ser visitado por Beth Carvalho e Tim Maia, levando o pagode aos holofotes.</p>
+        <p>Nos anos 1990, o pagode evoluiu com o surgimento do "pagode romântico", influenciado por grupos como Raça Negra, Exaltasamba e Só Pra Contrariar. Esses artistas trouxeram letras mais sentimentais e melodias suaves, expandindo o público para além das comunidades cariocas e alcançando sucesso nacional.</p>
+        <p>Na década de 2000, o pagode continuou a se reinventar, incorporando elementos eletrônicos e fusões com outros gêneros como o funk e o sertanejo. Artistas como Thiaguinho e Ferrugem representam essa nova geração, mantendo a essência festiva enquanto exploram temas contemporâneos.</p>
+        <p>Hoje, o pagode é um dos gêneros mais populares no Brasil, com festivais dedicados e uma presença forte nas plataformas de streaming, provando sua resiliência e capacidade de adaptação cultural.</p>
+        <!-- Carrossel -->
+        <div class="carousel">
+            <img src="https://i0.wp.com/sambacarioca.com.br/samba/wp-content/uploads/2015/11/pagode.jpeg" alt="Instrumentos do Pagode" class="active">
+            <img src="https://i0.wp.com/sambacarioca.com.br/samba/wp-content/uploads/2015/11/historia-do-pagde.jpg" alt="Arlindo Cruz, Almir Guineto e Zeca Pagodinho">
+            <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819" alt="Roda de Samba">
+            <button class="carousel-button prev">&#10094;</button>
+            <button class="carousel-button next">&#10095;</button>
+        </div>
+    </section>
+
+    <!-- Artistas -->
+    <section id="artistas">
+        <h2>Ícones do Pagode</h2>
+        <p><strong>Arlindo Cruz</strong>: Cantor, compositor e instrumentista, Arlindo é uma das maiores referências do pagode, com sucessos como "O Show Tem que Continuar". Ele é conhecido por sua habilidade no cavaquinho e por composições que capturam a essência do samba de raiz.</p>
+        <p><strong>Almir Guineto</strong>: Um dos fundadores do Fundo de Quintal, trouxe o banjo ao pagode, revolucionando o gênero. Suas contribuições ajudaram a definir o som característico das rodas de pagode nos anos 80.</p>
+        <p><strong>Zeca Pagodinho</strong>: Ícone carismático, Zeca levou o pagode aos grandes palcos com sua voz única e letras sobre o cotidiano carioca. Hits como "Deixa a Vida me Levar" o tornaram um dos artistas mais amados do Brasil.</p>
+        <p><strong>Raça Negra</strong>: Pioneiros do pagode romântico, o grupo liderado por Luiz Carlos trouxe sucessos como "Cheia de Manias", marcando a transição para um pagode mais acessível e emocional nos anos 90.</p>
+        <p><strong>Exaltasamba</strong>: Conhecidos por sua energia e harmonias vocais, o grupo produziu clássicos como "Tá Vendo Aquela Lua", influenciando uma geração de pagodeiros com seu estilo dinâmico.</p>
+        <p><strong>Thiaguinho</strong>: Representante da nova safra, Thiaguinho mistura pagode com elementos pop, com sucessos como "Ousadia & Alegria". Sua carreira solo consolidou-o como um dos principais nomes atuais.</p>
+        <p><strong>Ferrugem</strong>: Com uma voz potente e letras profundas, Ferrugem ganhou destaque com músicas como "Climatizar", trazendo frescor ao gênero na era digital.</p>
+        <p><a href="https://www.youtube.com/watch?v=Qph5Wb_QGhY" target="_blank" rel="noopener" class="btn">Veja um vídeo de um show de Zeca Pagodinho</a></p>
+    </section>
+
+    <!-- Instrumentos -->
+    <section id="instrumentos">
+        <h2>Instrumentos do Pagode</h2>
+        <p>Os instrumentos são a alma do pagode, trazendo ritmo e energia às rodas de samba:</p>
+        <ul>
+            <li><strong>Pandeiro</strong>: Define o ritmo sincopado do pagode, com sua pele esticada e platinelas que adicionam um som metálico característico.</li>
+            <li><strong>Cavaquinho</strong>: Responsável pela harmonia e melodia, é um instrumento de cordas pequeno e agudo, essencial para as progressões harmônicas.</li>
+            <li><strong>Banjo</strong>: Popularizado pelo Fundo de Quintal, adiciona um som agudo e marcante, diferenciando o pagode de outros subgêneros do samba.</li>
+            <li><strong>Tantã</strong>: Percussão grave que dá peso ao ritmo, semelhante a um tambor, marcando o pulso principal da música.</li>
+            <li><strong>Surdo</strong>: Um tambor grande que fornece o grave profundo, ajudando a manter o tempo e a intensidade nas rodas maiores.</li>
+            <li><strong>Reco-reco</strong>: Instrumento de raspagem feito de metal ou bambu, que adiciona texturas rítmicas e efeitos sonoros únicos.</li>
+            <li><strong>Violão</strong>: Usado para acompanhamento harmônico, especialmente em versões mais acústicas ou românticas do pagode.</li>
+            <li><strong>Repique de mão</strong>: Uma variação do pandeiro, tocado com as mãos, que permite ritmos complexos e improvisações.</li>
+            <li><strong>Cuíca</strong>: Produz sons semelhantes a gemidos ou risadas, adicionando expressividade e humor às composições.</li>
+        </ul>
+    </section>
+
+    <!-- Quiz Interativo -->
+    <section id="quiz">
+        <h2>Teste seus Conhecimentos!</h2>
+        <div id="quiz-container">
+            <p id="question"></p>
+            <div id="options"></div>
+            <p id="quiz-result"></p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>dev.luke e dev.kauezx. Todos os direitos reservados.</p>
+    </footer>
+
+    <script>
+        // Função para mostrar/esconder seções
+        function showSection(sectionId) {
+            // Esconder todas as seções
+            document.querySelectorAll('section').forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // Mostrar a seção selecionada
+            const targetSection = document.getElementById(sectionId);
+            targetSection.classList.add('active');
+
+            // Atualizar o cabeçalho com base na seção
+            const headerTitle = document.getElementById('header-title');
+            const headerText = document.getElementById('header-text');
+            switch (sectionId) {
+                case 'introducao':
+                    headerTitle.textContent = 'Bem-vindo ao Mundo do Pagode';
+                    headerText.textContent = 'Explore a essência do pagode, um gênero musical vibrante que nasceu do samba e conquistou o Brasil com sua energia e alegria!';
+                    break;
+                case 'historia':
+                    headerTitle.textContent = 'História do Pagode';
+                    headerText.textContent = 'Conheça as raízes e a evolução do gênero musical mais animado do Brasil!';
+                    break;
+                case 'artistas':
+                    headerTitle.textContent = 'Ícones do Pagode';
+                    headerText.textContent = 'Conheça os grandes nomes que marcaram o gênero com sua música e carisma!';
+                    break;
+                case 'instrumentos':
+                    headerTitle.textContent = 'Instrumentos do Pagode';
+                    headerText.textContent = 'Descubra os instrumentos que dão vida ao ritmo contagiante do pagode!';
+                    break;
+                case 'quiz':
+                    headerTitle.textContent = 'Teste seus Conhecimentos!';
+                    headerText.textContent = 'Desafie-se com nosso quiz sobre o pagode!';
+                    initQuiz();
+                    break;
+            }
+        }
+
+        // Adicionar eventos aos links da navbar
+        document.querySelectorAll('.navbar a').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const sectionId = link.getAttribute('data-section');
+                showSection(sectionId);
+                // Fechar menu mobile se estiver aberto
+                document.getElementById('nav-menu').classList.remove('active');
+            });
+        });
+
+        // Mostrar a seção de introdução por padrão
+        showSection('introducao');
+
+        // Carrossel
+        let currentImage = 0;
+        const images = document.querySelectorAll('.carousel img');
+        const totalImages = images.length;
+
+        if (totalImages > 0) {
+            document.querySelector('.carousel-button.next').addEventListener('click', () => {
+                images[currentImage].classList.remove('active');
+                currentImage = (currentImage + 1) % totalImages;
+                images[currentImage].classList.add('active');
+            });
+
+            document.querySelector('.carousel-button.prev').addEventListener('click', () => {
+                images[currentImage].classList.remove('active');
+                currentImage = (currentImage - 1 + totalImages) % totalImages;
+                images[currentImage].classList.add('active');
+            });
+        }
+
+        // Menu Toggle para Mobile
+        const menuToggle = document.getElementById('menu-toggle');
+        const navMenu = document.getElementById('nav-menu');
+        if (menuToggle && navMenu) {
+            menuToggle.addEventListener('click', () => {
+                navMenu.classList.toggle('active');
+            });
+        }
+
+        // Quiz
+        let currentQuestion = 0;
+        let score = 0;
+        const questions = [
+            {
+                question: 'Qual é a origem do termo "pagode"?',
+                options: ['Festas nas senzalas', 'Música clássica', 'Dança folclórica'],
+                correct: 'Festas nas senzalas'
+            },
+            {
+                question: 'Em qual década o pagode ganhou força nos subúrbios cariocas?',
+                options: ['1960', '1970', '1980'],
+                correct: '1970'
+            },
+            {
+                question: 'Quem é considerado um dos fundadores do Fundo de Quintal?',
+                options: ['Zeca Pagodinho', 'Arlindo Cruz', 'Almir Guineto'],
+                correct: 'Almir Guineto'
+            },
+            {
+                question: 'Qual instrumento foi popularizado pelo Fundo de Quintal no pagode?',
+                options: ['Pandeiro', 'Banjo', 'Cavaquinho'],
+                correct: 'Banjo'
+            },
+            {
+                question: 'Qual grupo é pioneiro no pagode romântico?',
+                options: ['Raça Negra', 'Exaltasamba', 'Só Pra Contrariar'],
+                correct: 'Raça Negra'
+            },
+            {
+                question: 'Qual é o instrumento responsável pela harmonia no pagode?',
+                options: ['Tantã', 'Surdo', 'Cavaquinho'],
+                correct: 'Cavaquinho'
+            },
+            {
+                question: 'Quem visitou o bloco Cacique de Ramos em 1978, ajudando a popularizar o pagode?',
+                options: ['Beth Carvalho e Tim Maia', 'Zeca Pagodinho e Arlindo Cruz', 'Almir Guineto e Ferrugem'],
+                correct: 'Beth Carvalho e Tim Maia'
+            },
+            {
+                question: 'Qual artista é conhecido pelo hit "Deixa a Vida me Levar"?',
+                options: ['Thiaguinho', 'Zeca Pagodinho', 'Ferrugem'],
+                correct: 'Zeca Pagodinho'
+            },
+            {
+                question: 'Qual instrumento adiciona texturas rítmicas de raspagem?',
+                options: ['Reco-reco', 'Cuíca', 'Violão'],
+                correct: 'Reco-reco'
+            },
+            {
+                question: 'Em qual século o termo "pagode" remonta às festas nas senzalas?',
+                options: ['XVIII', 'XIX', 'XX'],
+                correct: 'XIX'
+            }
+        ];
+
+        function initQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            showQuestion();
+        }
+
+        function showQuestion() {
+            const questionElem = document.getElementById('question');
+            const optionsElem = document.getElementById('options');
+            const resultElem = document.getElementById('quiz-result');
+
+            if (currentQuestion >= questions.length) {
+                questionElem.textContent = '';
+                optionsElem.innerHTML = '';
+                resultElem.textContent = `Sua pontuação: ${score}/${questions.length}`;
+                resultElem.style.color = 'blue';
+                return;
+            }
+
+            const q = questions[currentQuestion];
+            questionElem.textContent = q.question;
+            optionsElem.innerHTML = '';
+            resultElem.textContent = '';
+
+            q.options.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.classList.add('btn');
+                btn.textContent = opt;
+                btn.onclick = () => checkAnswer(opt);
+                optionsElem.appendChild(btn);
+            });
+        }
+
+        function checkAnswer(answer) {
+            const result = document.getElementById('quiz-result');
+            const q = questions[currentQuestion];
+            if (answer === q.correct) {
+                score++;
+                result.textContent = 'Correto!';
+                result.style.color = 'green';
+            } else {
+                result.textContent = 'Errado!';
+                result.style.color = 'red';
+            }
+            setTimeout(() => {
+                currentQuestion++;
+                showQuestion();
+            }, 1000);
+        }
+
+        // Theme Toggle com localStorage
+        const toggleButton = document.getElementById('theme-toggle');
+        const currentTheme = localStorage.getItem('theme') || 'light';
+        if (currentTheme === 'dark') {
+            document.body.classList.add('dark-mode');
+            toggleButton.textContent = '☀️';
+        }
+
+        toggleButton.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            if (document.body.classList.contains('dark-mode')) {
+                toggleButton.textContent = '☀️';
+                localStorage.setItem('theme', 'dark');
+            } else {
+                toggleButton.textContent = '🌙';
+                localStorage.setItem('theme', 'light');
+            }
+        });
+    </script>
+</body>
+</html>
